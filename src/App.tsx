@@ -4,15 +4,17 @@ import Search from "./components/Search";
 import { useFetchMovies } from "./hooks/useFetchMovies";
 import Spinner from "./components/Spinner";
 import MovieCard from "./components/MovieCard";
+import useDebounce from "./hooks/useDebounce";
 
 export default function App() {
   const [search, setSearch] = useState<string>("");
+  const { debounceValue } = useDebounce<string>(search);
 
   const handleSearch = (search: string) => {
     setSearch(search);
   };
 
-  const { movies, loading, error } = useFetchMovies({ search });
+  const { movies, loading, error } = useFetchMovies({ search: debounceValue });
 
   return (
     <main>
