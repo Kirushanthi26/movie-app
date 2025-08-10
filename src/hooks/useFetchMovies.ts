@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Movie } from "../types/movie";
+import { updateSearchCount } from "../lib/appwrite";
 
 const API_BASE_URL = "https://api.themoviedb.org/3";
 
@@ -38,6 +39,10 @@ export const useFetchMovies = ({ search }: UseFetchMoviesProps) => {
 
       const data = await response.json();
       setMovies(data.results);
+
+      if (search && data.results.length > 0) {
+        await updateSearchCount(search, data.results[0]);
+      }
     } catch (error) {
       setError("Failed to fetch movies. please try again later.");
     } finally {
