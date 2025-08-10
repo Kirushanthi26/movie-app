@@ -1,5 +1,4 @@
 import { Client, Account, Databases, Query, ID } from "appwrite";
-import type { Movie } from "../types/movie";
 
 export const client = new Client();
 
@@ -15,7 +14,7 @@ export { ID } from "appwrite";
 
 const databases = new Databases(client);
 
-export const updateSearchCount = async (search: string, movie: Movie) => {
+export const updateSearchCount = async (search: string, movie: any) => {
   try {
     const response = await databases.listDocuments(DATABASE_ID, COLLECTION_ID, [
       Query.equal("searchTerm", search),
