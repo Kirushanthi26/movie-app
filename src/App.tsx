@@ -1,6 +1,8 @@
 import { useState } from "react";
 import Hero from "./assets/hero.png";
 import Search from "./components/Search";
+import { useFetchMovies } from "./hooks/useFetchMovies";
+import Spinner from "./components/Spinner";
 
 export default function App() {
   const [search, setSearch] = useState<string>("");
@@ -9,6 +11,12 @@ export default function App() {
     setSearch(search);
   };
 
+  const { movies, loading, error } = useFetchMovies();
+
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error}</div>;
+
+  console.log(movies);
   return (
     <main>
       <div className="pattern" />
@@ -22,6 +30,24 @@ export default function App() {
         </header>
 
         <Search onSearch={handleSearch} searchTerm={search} />
+
+        <section className="all-movies">
+          <h2 className="mt-10">All Movies</h2>
+
+          {loading ? (
+            <Spinner />
+          ) : error ? (
+            <p className="text-white text-2xl font-bold">Error: {error}</p>
+          ) : (
+            <ul>
+              {movies.map((movie) => (
+                <li key={movie.id} className="text-white">
+                  {movie.title}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
     </main>
   );
