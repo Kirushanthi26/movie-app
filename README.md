@@ -1,69 +1,49 @@
-# React + TypeScript + Vite
+deployment link: [https://react19k-movie-app.netlify.app/]
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Movie Search App
 
-Currently, two official plugins are available:
+A React application that allows users to search for movies and track trending searches using Appwrite as the backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- Search for movies using TMDB API
+- View trending movie searches
+- Responsive design with clean UI
+- Real-time search with debouncing
+- Error handling and loading states
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React
+- TypeScript
+- Appwrite (Backend as a Service)
+- TMDB API
+- Custom Hooks
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Best Practices Used
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. **Custom Hooks**: Separated reusable logic into custom hooks like `useDebounce`, `useFetchMovies`, and `useGetTrendingMovies`
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. **TypeScript**: Used TypeScript for better type safety and developer experience
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. **Error Handling**: Implemented proper error handling and loading states throughout the application
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+4. **Environment Variables**: Secured sensitive information using environment variables
+
+5. **Component Structure**: Organized code into reusable components for better maintainability
+
+6. **Responsive Design**: Ensured the application works well across different screen sizes
+
+## Getting Started
+
+1. Clone the repository
+2. Install dependencies with `npm install`
+3. Create a `.env` file with the following variables:
+   ```
+   VITE_APPWRITE_PROJECT_ID=your_project_id
+   VITE_APPWRITE_ENDPOINT=your_endpoint
+   VITE_APPWRITE_DATABASE_ID=your_database_id
+   VITE_APPWRITE_COLLECTION_ID=your_collection_id
+   VITE_TMDB_API_KEY
+   ```
+4. Run the development server with `npm run dev`
