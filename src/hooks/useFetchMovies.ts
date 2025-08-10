@@ -13,18 +13,24 @@ const API_OPTIONS = {
   },
 };
 
-export const useFetchMovies = () => {
+type UseFetchMoviesProps = {
+  search: string;
+};
+
+export const useFetchMovies = ({ search }: UseFetchMoviesProps) => {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchMovies = async () => {
+  const fetchMovies = async (search: string) => {
     setLoading(true);
+
+    const url = search
+      ? `${API_BASE_URL}/search/movie?query=${encodeURIComponent(search)}`
+      : `${API_BASE_URL}/discover/movie?sort_by=popularity.desc`;
+
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/discover/movie?sort_by=popularity.desc`,
-        API_OPTIONS
-      );
+      const response = await fetch(url, API_OPTIONS);
 
       if (!response.ok) {
         throw new Error("Failed to fetch movies");
@@ -40,8 +46,8 @@ export const useFetchMovies = () => {
   };
 
   useEffect(() => {
-    fetchMovies();
-  }, []);
+    fetchMovies(search);
+  }, [search]);
 
   return { movies, loading, error };
 };

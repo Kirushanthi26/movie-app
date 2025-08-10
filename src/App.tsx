@@ -12,12 +12,8 @@ export default function App() {
     setSearch(search);
   };
 
-  const { movies, loading, error } = useFetchMovies();
+  const { movies, loading, error } = useFetchMovies({ search });
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
-
-  console.log(movies);
   return (
     <main>
       <div className="pattern" />
