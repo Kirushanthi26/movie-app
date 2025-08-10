@@ -3,6 +3,7 @@ import Hero from "./assets/hero.png";
 import Search from "./components/Search";
 import { useFetchMovies } from "./hooks/useFetchMovies";
 import Spinner from "./components/Spinner";
+import MovieCard from "./components/MovieCard";
 
 export default function App() {
   const [search, setSearch] = useState<string>("");
@@ -41,8 +42,8 @@ export default function App() {
           ) : (
             <ul>
               {movies.map((movie) => (
-                <li key={movie.id} className="text-white">
-                  {movie.title}
+                <li key={movie.id}>
+                  <MovieCard movie={movie} />
                 </li>
               ))}
             </ul>
