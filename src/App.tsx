@@ -1,7 +1,28 @@
+import { useState } from "react";
+import Hero from "./assets/hero.png";
+import Search from "./components/Search";
+
 export default function App() {
+  const [search, setSearch] = useState<string>("");
+
+  const handleSearch = (search: string) => {
+    setSearch(search);
+  };
+
   return (
-    <div className="bg-black text-white">
-      <h1 className="text-4xl font-bold">Hello World</h1>
-    </div>
+    <main>
+      <div className="pattern" />
+      <div className="wrapper">
+        <header>
+          <img src={Hero} alt="Hero" />
+          <h1>
+            Find <span className="text-gradient">Movies</span> You'll Enjoy
+            Without the Hassle
+          </h1>
+        </header>
+
+        <Search onSearch={handleSearch} searchTerm={search} />
+      </div>
+    </main>
   );
 }
