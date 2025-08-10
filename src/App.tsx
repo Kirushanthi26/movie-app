@@ -10,7 +10,7 @@ import useGetTrendingMovies from "./hooks/useGetTrendingMovies";
 export default function App() {
   const [search, setSearch] = useState<string>("");
   const { debounceValue } = useDebounce<string>(search);
-  const { trendingMovies } = useGetTrendingMovies();
+  const { trendingMovies, isLoading, isError } = useGetTrendingMovies();
   const handleSearch = (search: string) => {
     setSearch(search);
   };
@@ -31,17 +31,23 @@ export default function App() {
 
         <Search onSearch={handleSearch} searchTerm={search} />
 
-        <section className="trending">
-          <h2 className="mt-10">Trending Movies</h2>
-          <ul>
-            {trendingMovies?.map((movie: any, index: number) => (
-              <li key={movie.$id}>
-                <p>{index + 1}</p>
-                <img src={movie.poster_url} alt={movie.searchTerm} />
-              </li>
-            ))}
-          </ul>
-        </section>
+        {isLoading ? (
+          <Spinner />
+        ) : isError ? (
+          <p className="text-white text-2xl font-bold">Error: {isError}</p>
+        ) : (
+          <section className="trending">
+            <h2 className="mt-10">Trending Movies</h2>
+            <ul>
+              {trendingMovies?.map((movie: any, index: number) => (
+                <li key={movie.$id}>
+                  <p>{index + 1}</p>
+                  <img src={movie.poster_url} alt={movie.searchTerm} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="all-movies">
           <h2 className="mt-10">All Movies</h2>
