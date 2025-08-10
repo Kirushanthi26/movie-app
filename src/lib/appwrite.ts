@@ -38,3 +38,16 @@ export const updateSearchCount = async (search: string, movie: Movie) => {
     console.error("Error updating search count:", error);
   }
 };
+
+export const getTrendingMovies = async () => {
+  try {
+    const response = await databases.listDocuments(DATABASE_ID, COLLECTION_ID, [
+      Query.orderDesc("count"),
+      Query.limit(5),
+    ]);
+
+    return response.documents;
+  } catch (error) {
+    console.error("Error getting trending movies:", error);
+  }
+};

@@ -5,11 +5,12 @@ import { useFetchMovies } from "./hooks/useFetchMovies";
 import Spinner from "./components/Spinner";
 import MovieCard from "./components/MovieCard";
 import useDebounce from "./hooks/useDebounce";
+import useGetTrendingMovies from "./hooks/useGetTrendingMovies";
 
 export default function App() {
   const [search, setSearch] = useState<string>("");
   const { debounceValue } = useDebounce<string>(search);
-
+  const { trendingMovies } = useGetTrendingMovies();
   const handleSearch = (search: string) => {
     setSearch(search);
   };
@@ -29,6 +30,18 @@ export default function App() {
         </header>
 
         <Search onSearch={handleSearch} searchTerm={search} />
+
+        <section className="trending">
+          <h2 className="mt-10">Trending Movies</h2>
+          <ul>
+            {trendingMovies?.map((movie: any, index: number) => (
+              <li key={movie.$id}>
+                <p>{index + 1}</p>
+                <img src={movie.poster_url} alt={movie.searchTerm} />
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="all-movies">
           <h2 className="mt-10">All Movies</h2>
